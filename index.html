@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinh Phục Môn Hóa Cùng Xuân Nhân - Đề Chuẩn THPT 2026</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .timer-box {
+      background: rgba(0,0,0,0.25);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-submit { background: #f59e0b; color: #fff; }
+    .btn-submit:hover { background: #d97706; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: white; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-warning { background: var(--warning); color: white; }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+
+    /* Exam Info Banner */
+    .exam-banner {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .exam-banner h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .exam-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Result Dashboard */
+    #result-panel {
+      display: none;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.12);
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .score-card {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .score-card .val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .score-card .lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .mentor-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Section Header */
+    .section-title {
+      background: var(--primary-dark);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 24px 0 16px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1.5px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .q-card.wrong-highlight { border-color: var(--danger); }
+    .q-card.correct-highlight { border-color: var(--success); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+    }
+    .q-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .btn-flag {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .btn-flag.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+      font-weight: 600;
+    }
+    .q-stem {
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+    .q-media {
+      margin: 12px 0;
+      text-align: center;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+    }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .option-item {
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f0fdfa; }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+    .option-item.opt-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-item.opt-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: #7f1d1d;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 22px;
+    }
+
+    /* True/False Table */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    .tf-table th, .tf-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .tf-table th {
+      background: #f8fafc;
+      text-align: center;
+      font-weight: 700;
+    }
+    .tf-cell-btn {
+      text-align: center !important;
+      width: 75px;
+    }
+    .tf-btn {
+      width: 46px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tf-btn.active-true {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .tf-btn.active-false {
+      background: #475569;
+      color: white;
+      border-color: #475569;
+    }
+    .tf-row-correct { background: var(--success-bg); }
+    .tf-row-wrong { background: var(--danger-bg); }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.91rem;
+    }
+    .explanation-box.show { display: block; }
+    .exp-title {
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+
+    /* Sidebar Palette */
+    .sidebar {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      position: sticky;
+      top: 86px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .sidebar h3 {
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .palette-group-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .p-btn {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: white;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .p-btn.answered {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .p-btn.flagged::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 7px;
+      height: 7px;
+      background: var(--warning);
+      border-radius: 50%;
+    }
+    .p-btn.p-correct { background: var(--success); color: white; border-color: var(--success); }
+    .p-btn.p-wrong { background: var(--danger); color: white; border-color: var(--danger); }
+    .p-btn.p-partial { background: var(--warning); color: white; border-color: var(--warning); }
+
+    .legend {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Table inside question */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    table.data-table th { background: #e2e8f0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">⚗️</div>
+      <div>
+        <h1>CHINH PHỤC MÔN HÓA CÙNG XUÂN NHÂN</h1>
+        <p>Hệ thống Luyện thi THPT Quốc Gia 2026 • Cấu trúc 22 câu (Thang 8,5 điểm)</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="timer-box" id="timer">⏱ 40:00</div>
+      <button class="btn btn-submit" id="btn-submit-top" onclick="submitExam()">Nộp bài & Chấm điểm</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <main>
+    <div class="exam-banner">
+      <h2>ĐỀ THI THỬ TỐT NGHIỆP THPT NĂM 2026 – MÔN HÓA HỌC</h2>
+      <div class="exam-meta">
+        Cho nguyên tử khối: H = 1; C = 12; N = 14; O = 16; Na = 23; Mg = 24; Al = 27; S = 32; Ca = 40; Fe = 56; Cu = 64; Sr = 88; Ba = 137; Pb = 207.
+      </div>
+    </div>
+
+    <!-- Bảng kết quả sau khi nộp -->
+    <div id="result-panel">
+      <h2 style="color: var(--primary-dark); margin-bottom: 6px;">📊 KẾT QUẢ BÀI LÀM CỦA BẠN</h2>
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="val" id="res-total">0.00 / 8.50</div>
+          <div class="lbl">Tổng điểm (Thang 8,5)</div>
+        </div>
+        <div class="score-card">
+          <div class="val" id="res-p1">0.00 / 4.50</div>
+          <div class="lbl">Điểm Phần I (18 câu)</div>
+        </div>
+        <div class="score-card">
+          <div class="val" id="res-p2">0.00 / 4.00</div>
+          <div class="lbl">Điểm Phần II (4 câu Đ/S)</div>
+        </div>
+        <div class="score-card">
+          <div class="val" id="res-wrong-count">0</div>
+          <div class="lbl">Số câu chưa trọn điểm</div>
+        </div>
+      </div>
+      <div class="mentor-note" id="mentor-feedback"></div>
+      <div class="result-actions">
+        <button class="btn btn-warning" id="btn-retry-wrong" onclick="startWrongReview()">🔄 Ôn lại các câu làm sai</button>
+        <button class="btn btn-outline" id="btn-filter-wrong" onclick="toggleFilterWrong()">👁 Chỉ hiện câu sai & giải thích</button>
+        <button class="btn btn-primary" onclick="resetFullExam()">🔁 Làm lại toàn bộ đề</button>
+      </div>
+    </div>
+
+    <!-- Khu vực hiển thị câu hỏi -->
+    <div id="quiz-root"></div>
+  </main>
+
+  <aside
